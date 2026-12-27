@@ -3,7 +3,7 @@ swagger: "2.0"
 info:
   title: Unofficial Cumplo API
   description: An independent API that unlocks the full potential of your Cumplo experience for smarter and faster investments with data-driven decision making and enhanced risk management
-  version: 1.1.0
+  version: 2.0.0
 
 schemes:
   - https
@@ -37,7 +37,7 @@ paths:
     get:
       operationId: listFundingRequests
       x-google-backend:
-        address: https://cumplo-spotter-ryugxhk4ca-uc.a.run.app
+        address: https://cumplo-spotter-ryugxhk4ca-tl.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       security:
         - api_key: []
@@ -57,7 +57,7 @@ paths:
     get:
       operationId: listPromisingFundingRequests
       x-google-backend:
-        address: https://cumplo-spotter-ryugxhk4ca-uc.a.run.app
+        address: https://cumplo-spotter-ryugxhk4ca-tl.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       security:
         - api_key: []
@@ -78,7 +78,7 @@ paths:
     get:
       operationId: retrieveFundingRequest
       x-google-backend:
-        address: https://cumplo-spotter-ryugxhk4ca-uc.a.run.app
+        address: https://cumplo-spotter-ryugxhk4ca-tl.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       security:
         - api_key: []
@@ -538,8 +538,88 @@ paths:
         200:
           description: OK
 
+  # Twilio reports here what happened to each message. It has no API key or quota on purpose: cumplo-herald checks
+  # Twilio's signature, and losing a report would leave a delivery without its result.
+  "/whatsapp/status":
+    post:
+      operationId: postWhatsappStatus
+      x-google-backend:
+        address: https://cumplo-herald-ryugxhk4ca-uc.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      consumes:
+        - application/x-www-form-urlencoded
+      parameters:
+        - name: x-twilio-signature
+          in: header
+          required: true
+          type: string
+        - name: id_user
+          in: query
+          required: true
+          type: string
+        - name: id_delivery
+          in: query
+          required: true
+          type: string
+        - name: attempt
+          in: query
+          required: true
+          type: integer
+      responses:
+        204:
+          description: NO CONTENT
+
+  "/balance":
+    get:
+      operationId: retrieveBalance
+      x-google-backend:
+        address: https://cumplo-accountant-208995916937.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/credentials":
+    put:
+      operationId: upsertCredentials
+      x-google-backend:
+        address: https://cumplo-accountant-208995916937.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: "#/definitions/Credentials"
+      responses:
+        201:
+          description: CREATED
+
+
 definitions:
   Channel:
     type: object
   Filter:
     type: object
+  Credentials:
+    type: object
+
