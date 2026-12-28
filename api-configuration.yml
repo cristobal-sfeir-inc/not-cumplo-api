@@ -30,7 +30,7 @@ x-google-management:
         metric: cumplo-api-rate-limit
         unit: 1/min/{project}
         values:
-          STANDARD: 5
+          STANDARD: 30
 
 paths:
   "/funding-requests":
@@ -70,6 +70,32 @@ paths:
           description: API key
           required: true
           type: string
+      responses:
+        200:
+          description: OK
+
+  "/market/fill-speed":
+    get:
+      operationId: getFillSpeed
+      x-google-backend:
+        address: https://cumplo-historian-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          description: API key
+          required: true
+          type: string
+        - name: days
+          in: query
+          description: How many days back to look, up to 365
+          required: false
+          type: integer
       responses:
         200:
           description: OK
