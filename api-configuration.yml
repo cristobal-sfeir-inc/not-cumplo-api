@@ -595,11 +595,226 @@ paths:
         204:
           description: NO CONTENT
 
+  "/portfolio":
+    get:
+      operationId: retrievePortfolio
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/portfolio/owed":
+    get:
+      operationId: retrieveOwed
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/portfolio/cashflow":
+    get:
+      operationId: retrieveCashflow
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/portfolio/exposure":
+    get:
+      operationId: retrieveExposure
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/portfolio/refresh":
+    post:
+      operationId: refreshPortfolio
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        202:
+          description: ACCEPTED
+
   "/balance":
     get:
       operationId: retrieveBalance
       x-google-backend:
-        address: https://cumplo-accountant-208995916937.us-central1.run.app
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/investments":
+    get:
+      operationId: listInvestments
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: status
+          in: query
+          required: false
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/investments/{id}":
+    get:
+      operationId: retrieveInvestment
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: id
+          in: path
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/investments/{id}/loss":
+    post:
+      operationId: markInvestmentAsLost
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: id
+          in: path
+          required: true
+          type: string
+      responses:
+        201:
+          description: CREATED
+
+    delete:
+      operationId: unmarkInvestmentAsLost
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: id
+          in: path
+          required: true
+          type: string
+      responses:
+        204:
+          description: NO CONTENT
+
+  "/movements":
+    get:
+      operationId: listMovements
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       security:
         - api_key: []
@@ -619,7 +834,7 @@ paths:
     put:
       operationId: upsertCredentials
       x-google-backend:
-        address: https://cumplo-accountant-208995916937.us-central1.run.app
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
       security:
         - api_key: []
@@ -637,8 +852,31 @@ paths:
           schema:
             $ref: "#/definitions/Credentials"
       responses:
-        201:
-          description: CREATED
+        202:
+          description: ACCEPTED
+
+    delete:
+      operationId: deleteCredentials
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: delete_portfolio
+          in: query
+          required: false
+          type: boolean
+      responses:
+        204:
+          description: NO CONTENT
 
 
 definitions:
