@@ -918,9 +918,7 @@ paths:
           in: body
           required: true
           schema:
-            type: array
-            items:
-              type: object
+            $ref: "#/definitions/InvestingRules"
       responses:
         200:
           description: OK
@@ -945,7 +943,7 @@ paths:
           in: body
           required: true
           schema:
-            type: object
+            $ref: "#/definitions/InvestingLimits"
       responses:
         200:
           description: OK
@@ -1103,6 +1101,10 @@ definitions:
   Channel:
     type: object
   Filter:
+    type: object
+  InvestingRules:
+    type: object
+  InvestingLimits:
     type: object
   Credentials:
     type: object
