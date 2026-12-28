@@ -810,6 +810,74 @@ paths:
         204:
           description: NO CONTENT
 
+  "/analytics/profit":
+    get:
+      operationId: retrieveProfit
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: from
+          in: query
+          required: false
+          type: string
+        - name: to
+          in: query
+          required: false
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/analytics/profit/monthly":
+    get:
+      operationId: retrieveMonthlyProfit
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/analytics/return":
+    get:
+      operationId: retrieveReturn
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
   "/movements":
     get:
       operationId: listMovements
