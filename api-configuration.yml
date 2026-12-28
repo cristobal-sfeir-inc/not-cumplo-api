@@ -878,6 +878,158 @@ paths:
         200:
           description: OK
 
+  "/investing":
+    get:
+      operationId: retrieveInvesting
+      x-google-backend:
+        address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/investing/rules":
+    put:
+      operationId: replaceInvestingRules
+      x-google-backend:
+        address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: array
+            items:
+              type: object
+      responses:
+        200:
+          description: OK
+
+  "/investing/limits":
+    put:
+      operationId: replaceInvestingLimits
+      x-google-backend:
+        address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+      responses:
+        200:
+          description: OK
+
+  "/investing/start":
+    post:
+      operationId: startInvesting
+      x-google-backend:
+        address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/investing/pause":
+    post:
+      operationId: pauseInvesting
+      x-google-backend:
+        address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/investing/orders":
+    get:
+      operationId: listInvestingOrders
+      x-google-backend:
+        address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/investing/decisions":
+    get:
+      operationId: listInvestingDecisions
+      x-google-backend:
+        address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
   "/movements":
     get:
       operationId: listMovements
