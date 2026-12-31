@@ -695,6 +695,80 @@ paths:
         202:
           description: ACCEPTED
 
+  "/portfolio/orders":
+    get:
+      operationId: retrieveSentOrders
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+      responses:
+        200:
+          description: OK
+
+  "/portfolio/orders/permission":
+    put:
+      operationId: replaceOrderPermission
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+      responses:
+        200:
+          description: OK
+
+  "/portfolio/orders/{id}/close":
+    post:
+      operationId: closeUnclearOrder
+      x-google-backend:
+        address: https://cumplo-accountant-ryugxhk4ca-tl.a.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      security:
+        - api_key: []
+      x-google-quota:
+        metricCosts:
+          cumplo-api-rate-limit: 1
+      parameters:
+        - name: x-api-key
+          in: header
+          required: true
+          type: string
+        - name: id
+          in: path
+          required: true
+          type: string
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+      responses:
+        200:
+          description: OK
+
   "/balance":
     get:
       operationId: retrieveBalance
@@ -948,9 +1022,9 @@ paths:
         200:
           description: OK
 
-  "/investing/start":
-    post:
-      operationId: startInvesting
+  "/investing/mode":
+    put:
+      operationId: changeInvestingMode
       x-google-backend:
         address: https://cumplo-investor-ryugxhk4ca-tl.a.run.app
         path_translation: APPEND_PATH_TO_ADDRESS
@@ -964,6 +1038,11 @@ paths:
           in: header
           required: true
           type: string
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
       responses:
         200:
           description: OK
